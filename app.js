@@ -164,7 +164,7 @@ function ligarEventos() {
     let t; $('fQ').oninput = e => { clearTimeout(t); t = setTimeout(() => { filtro.q = e.target.value; gravar(K_FILTRO, filtro); const p = e.target.selectionStart; desenhar(); $('fQ').focus(); $('fQ').setSelectionRange(p, p); }, 300); }; }
   v.querySelectorAll('[data-int]').forEach(b => b.onclick = () => folhaInteressou(b.dataset.int));
   v.querySelectorAll('[data-desc]').forEach(b => b.onclick = () => folhaDescartar(b.dataset.desc));
-  v.querySelectorAll('[data-sem]').forEach(b => b.onclick = () => { const s = est.s[b.dataset.sem] || {}; mudar(b.dataset.sem, {e: 'sem', tent: (s.tent || 0) + 1}, 'Fica em Sem resposta'); });
+  v.querySelectorAll('[data-sem]').forEach(b => b.onclick = () => naoAtendeu(b.dataset.sem));
   v.querySelectorAll('[data-repor]').forEach(b => b.onclick = () => { const s = est.s[b.dataset.repor]; mudar(b.dataset.repor, null, 'Voltou à lista'); });
   v.querySelectorAll('[data-abrir]').forEach(b => b.onclick = () => { const x = POR_ID[b.dataset.abrir]; abrirFolha(cartao(x, true) + '<button class="b-nat" style="width:100%" id="fechar">Fechar</button>'); $('fechar').onclick = fecharFolha; ligarFolha(); });
   v.querySelectorAll('[data-nota]').forEach(t => t.oninput = () => { est.s[t.dataset.nota].nota = t.value; gravar(K_ESTADO, est); });
@@ -174,7 +174,7 @@ function ligarFolha() {
   const f = $('folha');
   f.querySelectorAll('[data-int]').forEach(b => b.onclick = () => folhaInteressou(b.dataset.int));
   f.querySelectorAll('[data-desc]').forEach(b => b.onclick = () => folhaDescartar(b.dataset.desc));
-  f.querySelectorAll('[data-sem]').forEach(b => b.onclick = () => { fecharFolha(); const s = est.s[b.dataset.sem] || {}; mudar(b.dataset.sem, {e: 'sem', tent: (s.tent || 0) + 1}, 'Fica em Sem resposta'); });
+  f.querySelectorAll('[data-sem]').forEach(b => b.onclick = () => { fecharFolha(); naoAtendeu(b.dataset.sem); });
 }
 
 // ---------- mudar de estado (com anular)
@@ -190,6 +190,12 @@ function anular() {
   if (!ultimo) return;
   if (ultimo.antes) est.s[ultimo.id] = ultimo.antes; else delete est.s[ultimo.id];
   gravar(K_ESTADO, est); ultimo = null; $('toast').classList.remove('on'); desenhar();
+}
+const MAX_TENT = 4;
+function naoAtendeu(id) {
+  const s = est.s[id] || {}, t = (s.tent || 0) + 1;
+  if (t >= MAX_TENT) mudar(id, {e: 'desc', tent: t, motivo: `Não atendeu ${t} vezes`, nota: s.nota || ''}, `Não atendeu ${t} vezes: passou para Descartados`);
+  else mudar(id, {e: 'sem', tent: t}, `Sem resposta (${t} de ${MAX_TENT}). À ${MAX_TENT}.ª sai da lista`);
 }
 function aviso(msg) { $('toastTxt').textContent = msg; $('toastAnular').hidden = true; $('toast').classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => { $('toast').classList.remove('on'); $('toastAnular').hidden = false; }, 5000); }
 

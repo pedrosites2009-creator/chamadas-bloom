@@ -17,7 +17,7 @@
 - Depois da chamada:
   - **Interessou**: escreves uma nota (obrigatória) e a empresa vai para **Interessados**.
   - **Não interessou**: escolhes o motivo e a empresa sai da lista (fica em Descartados, caso te enganes).
-  - **Não atendeu**: vai para **Sem resposta**, para tentares mais tarde.
+  - **Não atendeu**: vai para **Sem resposta**, para tentares mais tarde. À 4.ª vez sem resposta passa sozinha para Descartados (podes repô-la).
 - Se te enganares, carrega em **Anular** na barra que aparece em baixo.
 - Em cima podes filtrar por tipo de negócio (cabeleireiro, restaurante…) e por distrito.
 - Em **Interessados** podes editar as notas, partilhar a lista (WhatsApp, email) ou descarregar um CSV.
