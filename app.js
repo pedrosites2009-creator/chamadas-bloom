@@ -34,7 +34,7 @@ async function arrancar() {
   mostrarEntrada('');
   $('abrir').onclick = async () => {
     $('erro').textContent = 'A abrir…';
-    try { const d = await abrirCofre(enc, $('codigo').value); gravar(K_DADOS, d); gravar(K_CODIGO, $('codigo').value.trim()); $('entrada').hidden = true; iniciar(d); }
+    try { const d = await abrirCofre(enc, $('codigo').value.trim()); gravar(K_DADOS, d); gravar(K_CODIGO, $('codigo').value.trim()); $('entrada').hidden = true; iniciar(d); }
     catch (e) { $('erro').textContent = 'Código errado. Confirma e tenta outra vez.'; }
   };
   $('codigo').addEventListener('keydown', e => { if (e.key === 'Enter') $('abrir').click(); });
