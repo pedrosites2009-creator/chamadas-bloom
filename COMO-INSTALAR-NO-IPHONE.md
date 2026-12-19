@@ -2,7 +2,7 @@
 
 ## Instalar (uma vez, cerca de 1 minuto)
 1. No iPhone, abre o **Safari**. Tem de ser o Safari, não o Chrome.
-2. Escreve o endereço da app (o que eu te der, termina em `github.io/chamadas-bloom`).
+2. Escreve o endereço: **https://pedrosites2009-creator.github.io/chamadas-bloom/**
 3. Carrega no botão **Partilhar** (o quadrado com a seta para cima, em baixo).
 4. Desce e escolhe **"Adicionar ao ecrã principal"**, depois **Adicionar**.
 5. Abre o ícone verde **"Chamadas"** que apareceu no ecrã.
