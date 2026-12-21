@@ -32,8 +32,8 @@ header h1{font-size:22px;flex:1}
 header .cont{font-size:14px;color:var(--lima)}
 header button{background:transparent;color:#fff;min-height:44px;padding:0 10px;font-size:15px;text-decoration:underline}
 main{padding:14px 14px calc(96px + env(safe-area-inset-bottom));max-width:720px;margin:0 auto}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--verde);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
-nav button{background:transparent;color:#cfe3dc;border-radius:0;min-height:62px;font-size:13px;line-height:1.2;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--verde);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{background:transparent;color:#cfe3dc;border-radius:0;min-height:62px;font-size:12px;line-height:1.15;padding:6px 1px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
 nav button b{font-size:18px;font-family:"Inter Tight",Inter,sans-serif;color:#fff}
 nav button[aria-current=true]{color:var(--verde);background:var(--lima)}
 nav button[aria-current=true] b{color:var(--verde)}
@@ -54,7 +54,10 @@ textarea{min-height:120px;resize:vertical}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border:1px solid var(--linha);border-radius:12px;text-decoration:none;font-weight:600;font-size:15px}
 .ligar{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:64px;background:var(--verde);color:#fff;border-radius:16px;text-decoration:none;font-family:"Inter Tight",Inter,sans-serif;font-size:22px;font-weight:700;margin-bottom:12px}
-.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.b-dep{background:#fff4d6;color:#5a3d00;border:1px solid #f0d58a}
+.notadep textarea{min-height:70px}
+.notadep{background:#fff8e6;border:1px solid #f0d58a;border-radius:12px;padding:10px 12px;margin:8px 0 12px}
 .res button{font-size:15px;line-height:1.15;padding:6px}
 .b-sim{background:#1f8a4c;color:#fff}
 .b-nao{background:var(--coral);color:#2a0d07}
@@ -118,6 +121,7 @@ textarea{min-height:120px;resize:vertical}
   <nav aria-label="Secções">
     <button data-tab="ligar"><b id="nLigar">0</b>Por ligar</button>
     <button data-tab="interessados"><b id="nInt">0</b>Interessados</button>
+    <button data-tab="depois"><b id="nDep">0</b>Ligar depois</button>
     <button data-tab="semresposta"><b id="nSem">0</b>Sem resposta</button>
     <button data-tab="descartados"><b id="nDesc">0</b>Descartados</button>
   </nav>

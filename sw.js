@@ -1,5 +1,5 @@
 // Guarda a app no telemóvel para abrir sem internet. A lista (dados.enc.json) é pedida à rede primeiro.
-const CACHE = 'chamadas-v3';
+const CACHE = 'chamadas-v4';
 const FICHEIROS = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'dados.enc.json'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(FICHEIROS)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));

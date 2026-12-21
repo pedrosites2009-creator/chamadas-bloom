@@ -49,7 +49,7 @@ function iniciar(d) {
   $('toastAnular').onclick = anular;
   $('fundo').addEventListener('click', e => { if (e.target.id === 'fundo') fecharFolha(); });
   addEventListener('keydown', e => { if (e.key === 'Escape') fecharFolha(); });
-  const h = location.hash.slice(1); if (['ligar', 'interessados', 'semresposta', 'descartados'].includes(h)) tab = h;
+  const h = location.hash.slice(1); if (['ligar', 'depois', 'interessados', 'semresposta', 'descartados'].includes(h)) tab = h;
   desenhar();
 }
 
@@ -62,9 +62,9 @@ const porLigar = () => filtradas(EMP.filter(x => !estadoDe(x.id)));
 const deEstado = e => EMP.filter(x => estadoDe(x.id) === e).sort((a, b) => (est.s[b.id].ts || 0) - (est.s[a.id].ts || 0));
 
 function contadores() {
-  const n = {'': 0, int: 0, desc: 0, sem: 0};
+  const n = {'': 0, int: 0, desc: 0, sem: 0, dep: 0};
   EMP.forEach(x => n[estadoDe(x.id)]++);
-  $('nLigar').textContent = n['']; $('nInt').textContent = n.int; $('nSem').textContent = n.sem; $('nDesc').textContent = n.desc;
+  $('nLigar').textContent = n['']; $('nInt').textContent = n.int; $('nSem').textContent = n.sem; $('nDesc').textContent = n.desc; $('nDep').textContent = n.dep;
   $('contTopo').textContent = `${EMP.length - n['']} de ${EMP.length} feitas`;
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-current', b.dataset.tab === tab));
   return n;
@@ -77,6 +77,7 @@ function desenhar() {
   if (tab === 'ligar') v.innerHTML = vistaLigar(n);
   if (tab === 'interessados') v.innerHTML = vistaInteressados();
   if (tab === 'semresposta') v.innerHTML = vistaSem();
+  if (tab === 'depois') v.innerHTML = vistaDepois();
   if (tab === 'descartados') v.innerHTML = vistaDesc();
   ligarEventos();
 }
@@ -95,17 +96,19 @@ function cartao(x, grande) {
   return `<article class="card${grande ? ' prox' : ''}">
     <span class="etq">${esc(x.tipo_negocio)}</span><span class="etq nivel">Nível ${esc(x.nivel)}</span>${s.tent ? `<span class="etq">${s.tent}× sem resposta</span>` : ''}
     <h2 class="nome">${esc(x.negocio)}</h2>
-    <p class="loc">${esc(x.cidade)}${x.concelho && x.concelho !== x.cidade ? ' · ' + esc(x.concelho) : ''}${x.distrito ? ' · ' + esc(x.distrito) : ''}</p>
+    <p class="loc">${[...new Set([x.cidade, x.concelho, x.distrito].filter(Boolean))].map(esc).join(' · ')}</p>
     <p class="aval">${aval}</p>
     <p class="porque">${esc(x.porque_e_bom_alvo)}</p>
     ${x.avisos ? `<p class="aviso">${esc(x.avisos)}</p>` : ''}
     <p class="morada">${esc(x.morada)}<br>Empresa: ${esc(x.nome_legal)} · NIF ${esc(x.nif)}</p>
+    ${s.e === 'dep' ? `<div class="notadep"><label class="resumo" for="d_${esc(x.id)}">Ligar noutra altura (${esc(s.t)})</label><textarea id="d_${esc(x.id)}" data-nota="${esc(x.id)}" placeholder="Quando e com quem falar">${esc(s.nota || '')}</textarea></div>` : ''}
     ${links ? `<div class="links">${links}</div>` : ''}
     <a class="ligar" href="tel:+351${esc(x.telefone)}" data-ligou="${esc(x.id)}">Ligar ${fmtTel(esc(x.telefone))}</a>
     <div class="res">
       <button class="b-sim" data-int="${esc(x.id)}">Interessou</button>
       <button class="b-nao" data-desc="${esc(x.id)}">Não interessou</button>
       <button class="b-nat" data-sem="${esc(x.id)}">Não atendeu</button>
+      <button class="b-dep" data-dep="${esc(x.id)}">Ligar noutra altura</button>
     </div>
   </article>`;
 }
@@ -150,6 +153,12 @@ function vistaSem() {
   return `<p class="resumo">Empresas que não atenderam. Volta a ligar noutra hora do dia.</p>` + l.map(x => cartao(x, false)).join('');
 }
 
+function vistaDepois() {
+  const l = deEstado('dep');
+  if (!l.length) return '<p class="vazio">Nada marcado para depois. Quando carregares em "Ligar noutra altura", a empresa aparece aqui com a tua nota.</p>';
+  return `<p class="resumo">Empresas para voltar a ligar. Podes mudar a nota quando quiseres.</p>` + l.map(x => cartao(x, false)).join('');
+}
+
 function vistaDesc() {
   const l = deEstado('desc');
   if (!l.length) return '<p class="vazio">Sem descartadas.</p>';
@@ -165,6 +174,7 @@ function ligarEventos() {
   v.querySelectorAll('[data-int]').forEach(b => b.onclick = () => folhaInteressou(b.dataset.int));
   v.querySelectorAll('[data-desc]').forEach(b => b.onclick = () => folhaDescartar(b.dataset.desc));
   v.querySelectorAll('[data-sem]').forEach(b => b.onclick = () => naoAtendeu(b.dataset.sem));
+  v.querySelectorAll('[data-dep]').forEach(b => b.onclick = () => folhaDepois(b.dataset.dep));
   v.querySelectorAll('[data-repor]').forEach(b => b.onclick = () => { const s = est.s[b.dataset.repor]; mudar(b.dataset.repor, null, 'Voltou à lista'); });
   v.querySelectorAll('[data-abrir]').forEach(b => b.onclick = () => { const x = POR_ID[b.dataset.abrir]; abrirFolha(cartao(x, true) + '<button class="b-nat" style="width:100%" id="fechar">Fechar</button>'); $('fechar').onclick = fecharFolha; ligarFolha(); });
   v.querySelectorAll('[data-nota]').forEach(t => t.oninput = () => { est.s[t.dataset.nota].nota = t.value; gravar(K_ESTADO, est); });
@@ -175,6 +185,7 @@ function ligarFolha() {
   f.querySelectorAll('[data-int]').forEach(b => b.onclick = () => folhaInteressou(b.dataset.int));
   f.querySelectorAll('[data-desc]').forEach(b => b.onclick = () => folhaDescartar(b.dataset.desc));
   f.querySelectorAll('[data-sem]').forEach(b => b.onclick = () => { fecharFolha(); naoAtendeu(b.dataset.sem); });
+  f.querySelectorAll('[data-dep]').forEach(b => b.onclick = () => folhaDepois(b.dataset.dep));
 }
 
 // ---------- mudar de estado (com anular)
@@ -202,6 +213,16 @@ function aviso(msg) { $('toastTxt').textContent = msg; $('toastAnular').hidden =
 // ---------- folhas
 function abrirFolha(html) { $('folha').innerHTML = html; $('fundo').classList.add('aberto'); }
 function fecharFolha() { $('fundo').classList.remove('aberto'); }
+
+function folhaDepois(id) {
+  const x = POR_ID[id], s = est.s[id] || {};
+  abrirFolha(`<h2 id="folhaTitulo">Ligar noutra altura: ${esc(x.negocio)}</h2><p>Escreve quando ligar e com quem falar (opcional). A empresa vai para "Ligar depois".</p>
+    <label for="notaDep">Nota</label><textarea id="notaDep" placeholder="Ex.: ligar quinta depois das 15h, falar com o dono">${esc(s.e === 'dep' ? s.nota || '' : '')}</textarea>
+    <div class="linha2"><button class="canc" id="cancelar">Cancelar</button><button class="ok" id="guardar">Guardar para depois</button></div>`);
+  $('notaDep').focus();
+  $('cancelar').onclick = fecharFolha;
+  $('guardar').onclick = () => { fecharFolha(); mudar(id, {e: 'dep', nota: $('notaDep').value.trim()}, 'fica em Ligar depois'); };
+}
 
 function folhaInteressou(id) {
   const x = POR_ID[id];
