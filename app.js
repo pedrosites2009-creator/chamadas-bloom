@@ -252,7 +252,7 @@ function folhaMais() {
     <p>As tuas notas e escolhas ficam guardadas só neste telemóvel. Faz uma cópia de segurança de vez em quando.</p>
     <div class="acoes"><button id="backup">Descarregar cópia de segurança</button>
     <label class="acoes" style="margin:0"><span class="resumo" style="margin:0">Repor uma cópia:</span><input type="file" id="importar" accept=".json,application/json" style="min-height:44px"></label></div>
-    <p class="resumo" style="margin-top:14px">Lista de ${EMP.length} empresas, versão ${esc(versao)}. Todas são sociedades sem site, verificadas uma a uma, que não estão na base de WhatsApp.</p>
+    <p class="resumo" style="margin-top:14px">Lista de ${EMP.length} empresas, versão ${esc(versao)}. Todas são sociedades sem site no Google Maps e que não estão na base de WhatsApp. Se houver dúvida sobre o site, aparece um aviso no cartão.</p>
     <p class="resumo">Em cada chamada: diz que és da Bloom Sites. Se a pessoa pedir para não voltar a ligar, escolhe "Pediu para não ligar".</p>
     <div class="linha2"><button class="canc" id="apagar">Apagar tudo</button><button class="ok" id="fechar">Fechar</button></div>`);
   $('fechar').onclick = fecharFolha;
